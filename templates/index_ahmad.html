@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Transaksi</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="glass-card" style="width:100%; max-width:1100px;">
+
+    <h2><i class="bi bi-clipboard-data"></i> Data Transaksi Rawat Inap</h2>
+
+    <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
+        <div>
+            <a href="/tambah" class="btn-submit">
+                <i class="bi bi-plus-circle"></i> Tambah
+            </a>
+        </div>
+        <div>
+            <a href="/pasien" class="btn-back">
+                <i class="bi bi-people"></i> Pasien
+            </a>
+            <a href="/cetak_transaksi" class="btn-submit">
+                <i class="bi bi-printer"></i> Cetak
+            </a>
+        </div>
+    </div>
+
+    <table class="table" width="100%" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Pasien</th>
+                <th>Status Kamar</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in data %}
+            <tr>
+                <td align="center">{{ d.id_transaksi_ahmad }}</td>
+                <td>{{ d.nama_ahmad }}</td>
+                <td align="center">{{ d.status_kamar }}</td>
+                <td align="center">{{ d.tgl_masuk_ahmad }}</td>
+                <td align="center">{{ d.tgl_keluar_ahmad }}</td>
+                <td>Rp {{ "{:,.0f}".format(d.total_biaya_ahmad) }}</td>
+                <td align="center">
+                    {% if d.status_pembayaran_ahmad == "Lunas" %}
+                        <span style="color:#22c55e; font-weight:600;">Lunas</span>
+                    {% else %}
+                        <span style="color:#facc15;">{{ d.status_pembayaran_ahmad }}</span>
+                    {% endif %}
+                </td>
+                <td align="center">
+                    <a href="/edit/{{ d.id_transaksi_ahmad }}" class="btn-back">Edit</a>
+                    <a href="/hapus/{{ d.id_transaksi_ahmad }}" class="btn-delete"
+                       onclick="return confirm('Yakin hapus data?')">Hapus</a>
+                    <a href="/cetak_struk/{{ d.id_transaksi_ahmad }}" class="btn-submit">Struk</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

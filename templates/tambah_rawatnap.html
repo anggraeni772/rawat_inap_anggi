@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HOME - anggi</title>
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+  padding: 2rem 1.5rem;
+  box-shadow: 6px 0 20px rgba(236,72,153,0.25);
+}
+
+.sidebar h2 {
+  color: #be185d;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.sidebar li a {
+  color: #be185d;
+  text-decoration: none;
+}
+
+.sidebar li.active {
+  background: rgba(236,72,153,0.2);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  color: #9d174d;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  padding: 2.5rem;
+  background: #ffffff;
+}
+
+/* ===== HEADER ===== */
+header h1 {
+  color: #be185d;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== CARD ===== */
+.cards {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(252,231,243,0.95);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 12px 35px rgba(236,72,153,0.25);
+}
+
+.card h3 {
+  text-align: center;
+  color: #be185d;
+  margin-bottom: 2rem;
+}
+
+/* ===== FORM ===== */
+.form-control,
+.form-select {
+  width: 100%;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  border: 2px solid #f9a8d4;
+  background: #ffffff;
+  font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 4px rgba(236,72,153,0.25);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  text-decoration: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-success {
+  background: linear-gradient(90deg, #ec4899, #f472b6);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: linear-gradient(90deg, #fda4af, #fb7185);
+  color: #ffffff;
+  margin-left: 0.5rem;
+}
+
+.btn:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>My Dashboard</h2>
+      <nav>
+        <ul>
+          <li class="active">anggi</li>
+          <li><a href="/transaksi">Data Trasaksi</a></li>
+          <li><a href="/tambah_data">Tambah Data</a></li>
+          <li><a href="/">Kembali</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1>RS anggi Mandiri</h1>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+        <h3 >Tambah Data Rawat Inap</h3>
+        <form method="post">
+          Nama Pasien :
+                <select name="pasien" class="form-select" required>
+                    <option value="">-- Pilih Pasien --</option>
+                    {% for p in pasien %}
+                        <option value="{{ p.id_pasien }}">{{ p.nama }}</option>
+                    {% endfor %}
+                </select>
+           
+            kamar
+                <select name="kamar" class="form-select" required>
+                  <option value="">-- Pilih kamar --</option>
+
+                    {% for k in kamar %}
+                        <option value="{{ k.id_kamar }}">{{ k.kelas }} {{k.harga}}</option>
+                    {% endfor %}
+                </select>
+        
+          Tanggal masuk : <input type="date" name="tgl_masuk" class="form-control" required>
+          Tanggal keluar : <input type="date" name="tgl_keluar" class="form-control" required>
+          
+            <button type="submit" class="btn btn-success px-4"><i class="bi bi-save"></i> Simpan</button>
+            <a href="/" class="btn btn-secondary px-4"><i class="bi bi-arrow-left"></i> Batal</a>
+        </div>
+    </form>
+    </main>
+  </div>
+</body>
+</html>

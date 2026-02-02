@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HOME - anggi</title>
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+  padding: 2rem 1.5rem;
+  box-shadow: 6px 0 20px rgba(236,72,153,0.25);
+}
+
+.sidebar h2 {
+  color: #be185d;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.sidebar li a {
+  color: #be185d;
+  text-decoration: none;
+}
+
+.sidebar li.active {
+  background: rgba(236,72,153,0.2);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  color: #9d174d;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  padding: 2.5rem;
+  background: #ffffff;
+}
+
+/* ===== HEADER ===== */
+header h1 {
+  color: #be185d;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== CARD ===== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(252,231,243,0.95);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  box-shadow: 0 12px 35px rgba(236,72,153,0.25);
+}
+
+.card h3 {
+  text-align: center;
+  color: #be185d;
+  margin-bottom: 2rem;
+}
+
+/* ===== BUTTON ===== */
+.button {
+  margin-bottom: 1rem;
+}
+
+.button a {
+  background: linear-gradient(90deg, #ec4899, #f472b6);
+  color: white;
+  padding: 0.6rem 1.3rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.button a:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ===== ALERT ===== */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.alert-success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+th {
+  background: #fbcfe8;
+  color: #9d174d;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #fce7f3;
+}
+
+tr:hover {
+  background: #fdf2f8;
+}
+
+/* ===== BADGE STATUS ===== */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.bg-success {
+  background: #22c55e;
+  color: white;
+}
+
+.bg-warning {
+  background: #facc15;
+  color: #333;
+}
+
+/* ===== BUTTON TABEL ===== */
+.btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-info {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-warning {
+  background: #f97316;
+  color: white;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: white;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>My Dashboard</h2>
+      <nav>
+        <ul>
+          <li class="active">anggi</li>
+          <li><a href="/transaksi">Data Trasaksi</a></li>
+          <li><a href="/tambah_data">Tambah Data</a></li>
+          <li><a href="/">Kembali</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1>RS anggi Mandiri</h1>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+        <h3 class="mb-4"> Data Transaksi</h3>
+          <div class="button">
+            <a href="/tambah_data">Tambah Data Transaksi</a>
+          </div>
+          <div class="button">
+            <a href="/cetak_transaksi" target="_blank">Cetak PDF</a>
+          </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <table>
+        <tr>
+            <th>ID Transaksi</th>
+            <th>Nama Pasien</th>
+            <th>Total Biaya</th>
+            <th>Tanggal</th>
+            <th colspan="2">Status</th>
+            <th colspan="2">Aksi</th>
+        </tr>
+        </div>
+        {% for t in data_transaksi %}
+        <tr>
+            <td>TRX-00{{ t.id_transaksi }}</td>
+            <td>{{ t.nama }}</td>
+            <td><strong>Rp {{ "{:,.0f}".format(t.total_biaya) }}</strong></td>
+            <td>{{ t.tgl }}</td>
+            <td>
+                {% if t.status_pembayaran %}
+                <span class="badge bg-success">Lunas</span>
+                {% else %}
+                <span class="badge bg-warning text-dark">Belum Lunas</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="/transaksi/update/{{ t.id_transaksi }}" class="btn btn-info btn-sm text-white">Ubah Status</a>
+            </td>
+            <td>
+                <a href="/transaksi/edit/{{ t.id_transaksi }}" class="btn btn-warning btn-sm text-white">Edit</a>
+            </td>
+            <td>
+                <a href="/transaksi/delete/{{ t.id_transaksi }}" class="btn btn-danger btn-sm" onclick="return confirm('Hapus data ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </table>
+    </main>
+  </div>
+</body>
+</html>
